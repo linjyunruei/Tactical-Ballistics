@@ -1,0 +1,6 @@
+{
+  "name": "Tactical Ballistics",
+  "description": "線上戰術射擊與模組化改槍模擬平台：搭載拋物線彈道下墜、材質穿透跳彈、物理動量碰撞與即時第一人稱靶場對戰。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
