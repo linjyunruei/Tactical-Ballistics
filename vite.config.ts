@@ -6,9 +6,28 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/Tactical-Ballistics/',
     plugins: [
       react(),
       tailwindcss(),
+      // 自動將編譯後的 "/src/assets/" 路徑修正為 "/Tactical-Ballistics/src/assets/"
+      {
+        name: 'fix-github-pages-asset-paths',
+        apply: 'build',
+        generateBundle(_options, bundle) {
+          for (const fileName of Object.keys(bundle)) {
+            const chunk = bundle[fileName];
+            if (chunk.type === 'chunk') {
+              chunk.code = chunk.code
+                .replaceAll('"/src/assets/', '"/Tactical-Ballistics/src/assets/')
+                .replaceAll("'/src/assets/", "'/Tactical-Ballistics/src/assets/")
+                .replaceAll('`/src/assets/', '`/Tactical-Ballistics/src/assets/');
+            } else if (chunk.type === 'asset' && typeof chunk.source === 'string') {
+              chunk.source = chunk.source.replaceAll('/src/assets/', '/Tactical-Ballistics/src/assets/');
+            }
+          }
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
